@@ -26,12 +26,14 @@ const { pageTitle, metaDescription } = Astro.props
 			rel="preload"
 			href="/fonts/EurostileMN-ExtendedBold.woff2"
 			as="font"
+			type="font/woff2"
 			crossorigin="anonymous"
 		/>
 		<link
 			rel="preload"
-			href="/fonts/EurostileMN-Extended.woff2"
+			href="/fonts/montserrat-latin.woff2"
 			as="font"
+			type="font/woff2"
 			crossorigin="anonymous"
 		/>
 
@@ -42,14 +44,18 @@ const { pageTitle, metaDescription } = Astro.props
 		<link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
 		<meta name="apple-mobile-web-app-title" content="Alex Aspinall" />
 		<link rel="manifest" href="/favicons/site.webmanifest" />
+
+		<!-- Runs before first paint so the wrong theme never flashes -->
+		<script is:inline>
+			const storedTheme = localStorage.getItem('isDarkmode')
+			const isDark = storedTheme
+				? storedTheme === 'true'
+				: matchMedia('(prefers-color-scheme: dark)').matches
+			document.documentElement.classList.toggle('dark', isDark)
+		</script>
 	</head>
-	<body class="font-sans text-black body-bg dark:text-white">
+	<body class="body-bg font-sans text-ink">
 		<slot />
 		<Footer />
 	</body>
 </html>
-
-<script>
-	import { Observer } from 'tailwindcss-intersect'
-	Observer.start()
-</script>
