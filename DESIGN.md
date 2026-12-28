@@ -4,6 +4,7 @@ Panels and cards floating over a fixed dotted background, in white or dark blue,
 
 ## Colour
 
+- The favicon and `public/og.jpg` (the link preview) are both crops of the dark header sheen. Remake them if the header changes.
 - Dark is the default for every new visitor, whatever their device is set to. The knob switches to light, and the choice is remembered.
 - In dark mode everything shares one navy hue: the dotted backdrop is the darkest and most muted, and the panels and cards sit a step lighter. `surface` is for panels and cards, `band` for hovers.
 - Text is `ink`, or `ink-soft` for blurbs and meta.

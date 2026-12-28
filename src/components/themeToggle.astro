@@ -40,5 +40,8 @@ const ticks = [-45, -30, -15, 0, 15, 30, 45]
 		const isDarkmode = html.classList.toggle('dark')
 		localStorage.setItem('isDarkmode', String(isDarkmode))
 		toggle.setAttribute('aria-pressed', String(isDarkmode))
+		document
+			.querySelector('meta[name="theme-color"]')!
+			.setAttribute('content', isDarkmode ? '#0a1322' : '#ffffff')
 	})
 </script>

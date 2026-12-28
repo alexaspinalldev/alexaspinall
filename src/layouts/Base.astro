@@ -3,7 +3,30 @@ import '/src/styles/global.css'
 import Footer from '../components/footer.astro'
 
 // TODO: Props:
-const { pageTitle, metaDescription } = Astro.props
+const { pageTitle, metaDescription, noindex = false } = Astro.props
+
+const url = 'https://alexaspinall.dev/'
+const shareImage = `${url}og.jpg`
+
+// Tells search engines who the site is about
+const person = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: 'Alex Aspinall',
+	url,
+	jobTitle: 'Full-Stack Web Developer',
+	worksFor: {
+		'@type': 'Organization',
+		name: 'The Coaching Masters',
+		url: 'https://thecoachingmasters.com/'
+	},
+	alumniOf: { '@type': 'CollegeOrUniversity', name: 'Kingston University London' },
+	sameAs: [
+		'https://github.com/alexaspinalldev/',
+		'https://www.linkedin.com/in/alexaspinalldev/',
+		'https://www.instagram.com/alexaspinall/'
+	]
+}
 ---
 
 <!doctype html>
@@ -19,7 +42,29 @@ const { pageTitle, metaDescription } = Astro.props
 			content="web developer, full-stack, front-end, back-end, react, node, javascript, typescript, css, html, nextjs, astro, tailwind"
 		/>
 		<meta name="description" content={metaDescription} />
-		<link rel="canonical" href="https://alexaspinall.dev" />
+		{
+			noindex ? (
+				<meta name="robots" content="noindex" />
+			) : (
+				<>
+					<link rel="canonical" href={url} />
+					<script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+				</>
+			)
+		}
+
+		<!-- Link previews. og.jpg is a 1200x630 capture of the dark header -->
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Alex Aspinall" />
+		<meta property="og:locale" content="en_GB" />
+		<meta property="og:url" content={url} />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={metaDescription} />
+		<meta property="og:image" content={shareImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Alex Aspinall, Full-Stack Web Developer" />
+		<meta name="twitter:card" content="summary_large_image" />
 
 		<!-- Font preloads and stylesheet -->
 		<link
@@ -43,12 +88,14 @@ const { pageTitle, metaDescription } = Astro.props
 		<link rel="shortcut icon" href="/favicons/favicon.ico" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
 		<meta name="apple-mobile-web-app-title" content="Alex Aspinall" />
+		<meta name="theme-color" content="#0a1322" />
 		<link rel="manifest" href="/favicons/site.webmanifest" />
 
 		<!-- Dark unless the visitor has chosen light. Runs before first paint so the wrong theme never flashes -->
 		<script is:inline>
 			if (localStorage.getItem('isDarkmode') === 'false') {
 				document.documentElement.classList.remove('dark')
+				document.querySelector('meta[name="theme-color"]').content = '#ffffff'
 			}
 		</script>
 	</head>
