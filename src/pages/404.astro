@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro'
+import SocialLinks from '../components/sociallinks.astro'
+import ContactModal from '../components/contactModal.astro'
+---
+
+<Base
+	pageTitle="Page not found - Alex Aspinall"
+	metaDescription="This page doesn't exist. Head back to the homepage."
+	noindex
+>
+	<main class="flex min-h-svh flex-col">
+		<SocialLinks />
+		<div class="edge hero-sheen flex grow flex-col items-start justify-center py-16 shadow-card">
+			<h1 class="heading text-hero leading-none">404</h1>
+			<p class="heading mt-5 text-hero-sm leading-loose md:mt-8">
+				<span class="u-blue">Page</span>
+				<span class="u-amber">not found</span>
+			</p>
+			<a
+				href="/"
+				class="mt-8 inline-flex h-12 items-center rounded-[2px] bg-brand-amber px-5 font-semibold text-[#0b1a2f] transition-colors hover:bg-[#ffb13d]"
+			>
+				Back to the homepage
+			</a>
+		</div>
+	</main>
+	<ContactModal />
+</Base>
