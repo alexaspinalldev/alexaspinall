@@ -7,7 +7,7 @@ const { pageTitle, metaDescription } = Astro.props
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -45,13 +45,11 @@ const { pageTitle, metaDescription } = Astro.props
 		<meta name="apple-mobile-web-app-title" content="Alex Aspinall" />
 		<link rel="manifest" href="/favicons/site.webmanifest" />
 
-		<!-- Runs before first paint so the wrong theme never flashes -->
+		<!-- Dark unless the visitor has chosen light. Runs before first paint so the wrong theme never flashes -->
 		<script is:inline>
-			const storedTheme = localStorage.getItem('isDarkmode')
-			const isDark = storedTheme
-				? storedTheme === 'true'
-				: matchMedia('(prefers-color-scheme: dark)').matches
-			document.documentElement.classList.toggle('dark', isDark)
+			if (localStorage.getItem('isDarkmode') === 'false') {
+				document.documentElement.classList.remove('dark')
+			}
 		</script>
 	</head>
 	<body class="body-bg font-sans text-ink">
