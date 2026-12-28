@@ -1,27 +1,24 @@
-// document.addEventListener('visibilitychange', () => { !document.hidden ? skillAnimation() : null; });
-document.addEventListener('DOMContentLoaded', () => skillAnimation());
+// Turns the skill wheel one chamber at a time. Hovering holds it still
+const banner = document.getElementById('skillBanner')!
+const chambers = banner.querySelectorAll('.chamber')
 
-async function skillAnimation() {
-  const skills = document.querySelectorAll('.skillCont svg'); // Select all SVG elements
+let turn = 0
 
-  for (const skill of skills) {
-    const svgSkill = skill as SVGSVGElement; // Cast to SVGSVGElement
+function nextSkill() {
+	if (document.hidden || banner.matches(':hover')) return
+	turn++ // Keeps counting up so the wheel never spins backwards to the start
+	banner.style.setProperty('--turn', String(turn))
+	const count = chambers.length
+	const current = turn % count
+	chambers.forEach((chamber, i) => {
+		chamber.classList.toggle('active', i === current)
+		chamber.classList.toggle(
+			'near',
+			i === (current + 1) % count || i === (current + count - 1) % count
+		)
+	})
+}
 
-    await new Promise(resolve => setTimeout(resolve, 100));
-
-    // Apply effect
-    svgSkill.style.filter = 'none';
-    svgSkill.classList.toggle('scale-110');
-    svgSkill.classList.toggle('drop-shadow-xl');
-
-    await new Promise(resolve => setTimeout(resolve, 400));
-
-    // Remove effect
-    svgSkill.style.filter = '';
-    svgSkill.classList.toggle('scale-110');
-    svgSkill.classList.toggle('drop-shadow-xl');
-  }
-
-  await new Promise(resolve => setTimeout(resolve, 15000));
-  skillAnimation(); // Loops
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+	setInterval(nextSkill, 4000)
 }

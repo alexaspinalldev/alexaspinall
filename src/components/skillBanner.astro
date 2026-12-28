@@ -1,419 +1,189 @@
 ---
+import {
+	siClerk,
+	siConvex,
+	siExpo,
+	siHono,
+	siNextdotjs,
+	siPosthog,
+	siStripe,
+	siSupabase
+} from 'simple-icons'
 
+// Black logos leave color out so they follow the theme
+const skills = [
+	{ name: 'Convex', icon: siConvex, color: '#EE342F' },
+	{ name: 'Expo', icon: siExpo },
+	{ name: 'Next.js', icon: siNextdotjs },
+	{ name: 'Supabase', icon: siSupabase, color: '#3FCF8E' },
+	{ name: 'Hono', icon: siHono, color: '#E36002' },
+	{ name: 'Stripe', icon: siStripe, color: '#635BFF' },
+	{ name: 'Clerk', icon: siClerk, color: '#6C47FF' },
+	{ name: 'PostHog', icon: siPosthog }
+
+	// Not shown at the moment. Import the icon above to bring one back:
+	// { name: 'Claude API', icon: siClaude, color: '#D97757' },
+	// { name: 'Cloudflare', icon: siCloudflare, color: '#F38020' },
+	// { name: 'RevenueCat', icon: siRevenuecat, color: '#F2545B' },
+	// { name: 'React', icon: siReact, color: '#61DAFB' },
+	// { name: 'TypeScript', icon: siTypescript, color: '#3178C6' },
+	// { name: 'Tailwind CSS', icon: siTailwindcss, color: '#06B6D4' },
+	// { name: 'shadcn/ui', icon: siShadcnui },
+	// { name: 'Astro', icon: siAstro, color: '#BC52EE' },
+	// { name: 'JavaScript', icon: siJavascript, color: '#F7DF1E' },
+	// { name: 'Django', icon: siDjango, color: '#092E20' },
+	// { name: 'Bootstrap', icon: siBootstrap, color: '#7952B3' },
+	// { name: 'Python', icon: siPython, color: '#3776AB' },
+	// { name: 'CSS', icon: siCss, color: '#663399' },
+	// { name: 'PostgreSQL', icon: siPostgresql, color: '#4169E1' },
+	// PagesCMS isn't in simple-icons
+]
 ---
 
-<div
-	id="skillBanner"
-	class="flex flex-wrap w-screen gap-2 p-4 mt-10 mb-10 transition-colors duration-500 bg-gray-100 shadow-md dark:bg-gray-800 justify-evenly"
->
-	<!-- Javascript: -->
-	<!-- <div class="skillCont">
-		<svg
-			aria-label="Javascript icon"
-			viewBox="0 0 256 256"
-			version="1.1"
-			xmlns="http://www.w3.org/2000/svg"
-			xmlns:xlink="http://www.w3.org/1999/xlink"
-			preserveAspectRatio="xMidYMid"
-			fill="#000000"
-			><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g
-				id="SVGRepo_tracerCarrier"
-				stroke-linecap="round"
-				stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier">
-				<g>
-					<path d="M0,0 L256,0 L256,256 L0,256 L0,0 Z" fill="#F7DF1E"> </path>
-					<path
-						d="M67.311746,213.932292 L86.902654,202.076241 C90.6821079,208.777346 94.1202286,214.447137 102.367086,214.447137 C110.272203,214.447137 115.256076,211.354819 115.256076,199.326883 L115.256076,117.528787 L139.313575,117.528787 L139.313575,199.666997 C139.313575,224.58433 124.707759,235.925943 103.3984,235.925943 C84.1532952,235.925943 72.9819429,225.958603 67.3113397,213.93026"
-						fill="#000000"
-					>
-					</path>
-					<path
-						d="M152.380952,211.354413 L171.969422,200.0128 C177.125994,208.433981 183.827911,214.619835 195.684368,214.619835 C205.652521,214.619835 212.009041,209.635962 212.009041,202.762159 C212.009041,194.513676 205.479416,191.592025 194.481168,186.78207 L188.468419,184.202565 C171.111213,176.81473 159.597308,167.53534 159.597308,147.944838 C159.597308,129.901308 173.344508,116.153295 194.825752,116.153295 C210.119924,116.153295 221.117765,121.48094 229.021663,135.400432 L210.29059,147.428775 C206.166146,140.040127 201.699556,137.119289 194.826159,137.119289 C187.78047,137.119289 183.312254,141.587098 183.312254,147.428775 C183.312254,154.646349 187.78047,157.568406 198.089956,162.036622 L204.103924,164.614095 C224.553448,173.378641 236.067352,182.313448 236.067352,202.418387 C236.067352,224.071924 219.055137,235.927975 196.200432,235.927975 C173.860978,235.927975 159.425829,225.274311 152.381359,211.354413"
-						fill="#000000"
-					>
-					</path>
-				</g>
-			</g></svg
-		>
-	</div> -->
-	<!-- Next.js -->
-	<div class="skillCont">
-		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" style="color: currentColor">
-			<g clip-path="url(#clip0)">
-				<circle
-					cx="8"
-					cy="8"
-					r="7.375"
-					fill="black"
-					stroke="var(--ds-gray-1000)"
-					stroke-width="1.25"
-					stroke-linecap="round"
-					stroke-linejoin="round"></circle>
-				<path
-					d="M10.63 11V5"
-					stroke="url(#paint0_linear)"
-					stroke-width="1.25"
-					stroke-miterlimit="1.41421"></path>
-				<path
-					fill-rule="evenodd"
-					clip-rule="evenodd"
-					d="M5.995 5.00087V5H4.745V11H5.995V6.96798L12.3615 14.7076C12.712 14.4793 13.0434 14.2242 13.353 13.9453L5.99527 5.00065L5.995 5.00087Z"
-					fill="url(#paint1_linear)"></path>
-			</g>
-			<defs>
-				<linearGradient
-					id="paint0_linear"
-					x1="11.13"
-					y1="5"
-					x2="11.13"
-					y2="11"
-					gradientUnits="userSpaceOnUse"
+<!-- The list is a wheel centred below the visible area. Turning it brings the next logo up over the top, with its neighbours peeking in on either side -->
+<div id="skillBanner" style={`--count: ${skills.length}`}>
+	<ul class="barrel">
+		{
+			skills.map(({ name, icon, color }, i) => (
+				<li
+					class:list={[
+						'chamber',
+						i === 0 && 'active',
+						(i === 1 || i === skills.length - 1) && 'near'
+					]}
+					style={`--i: ${i}`}
 				>
-					<stop stop-color="white"></stop>
-					<stop offset="0.609375" stop-color="white" stop-opacity="0.57"></stop>
-					<stop offset="0.796875" stop-color="white" stop-opacity="0"></stop>
-					<stop offset="1" stop-color="white" stop-opacity="0"></stop>
-				</linearGradient>
-				<linearGradient
-					id="paint1_linear"
-					x1="9.9375"
-					y1="9.0625"
-					x2="13.5574"
-					y2="13.3992"
-					gradientUnits="userSpaceOnUse"
-				>
-					<stop stop-color="white"></stop>
-					<stop offset="1" stop-color="white" stop-opacity="0"></stop>
-				</linearGradient>
-				<clipPath id="clip0">
-					<rect width="16" height="16" fill="red"></rect>
-				</clipPath>
-			</defs>
-		</svg>
-	</div>
-	<!-- React -->
-	<div class="skillCont">
-		<svg viewBox="175.7 78 490.6 436.9" xmlns="http://www.w3.org/2000/svg"
-			><g fill="#61dafb"
-				><path
-					d="m666.3 296.5c0-32.5-40.7-63.3-103.1-82.4 14.4-63.6 8-114.2-20.2-130.4-6.5-3.8-14.1-5.6-22.4-5.6v22.3c4.6 0 8.3.9 11.4 2.6 13.6 7.8 19.5 37.5 14.9 75.7-1.1 9.4-2.9 19.3-5.1 29.4-19.6-4.8-41-8.5-63.5-10.9-13.5-18.5-27.5-35.3-41.6-50 32.6-30.3 63.2-46.9 84-46.9v-22.3c-27.5 0-63.5 19.6-99.9 53.6-36.4-33.8-72.4-53.2-99.9-53.2v22.3c20.7 0 51.4 16.5 84 46.6-14 14.7-28 31.4-41.3 49.9-22.6 2.4-44 6.1-63.6 11-2.3-10-4-19.7-5.2-29-4.7-38.2 1.1-67.9 14.6-75.8 3-1.8 6.9-2.6 11.5-2.6v-22.3c-8.4 0-16 1.8-22.6 5.6-28.1 16.2-34.4 66.7-19.9 130.1-62.2 19.2-102.7 49.9-102.7 82.3 0 32.5 40.7 63.3 103.1 82.4-14.4 63.6-8 114.2 20.2 130.4 6.5 3.8 14.1 5.6 22.5 5.6 27.5 0 63.5-19.6 99.9-53.6 36.4 33.8 72.4 53.2 99.9 53.2 8.4 0 16-1.8 22.6-5.6 28.1-16.2 34.4-66.7 19.9-130.1 62-19.1 102.5-49.9 102.5-82.3zm-130.2-66.7c-3.7 12.9-8.3 26.2-13.5 39.5-4.1-8-8.4-16-13.1-24-4.6-8-9.5-15.8-14.4-23.4 14.2 2.1 27.9 4.7 41 7.9zm-45.8 106.5c-7.8 13.5-15.8 26.3-24.1 38.2-14.9 1.3-30 2-45.2 2-15.1 0-30.2-.7-45-1.9-8.3-11.9-16.4-24.6-24.2-38-7.6-13.1-14.5-26.4-20.8-39.8 6.2-13.4 13.2-26.8 20.7-39.9 7.8-13.5 15.8-26.3 24.1-38.2 14.9-1.3 30-2 45.2-2 15.1 0 30.2.7 45 1.9 8.3 11.9 16.4 24.6 24.2 38 7.6 13.1 14.5 26.4 20.8 39.8-6.3 13.4-13.2 26.8-20.7 39.9zm32.3-13c5.4 13.4 10 26.8 13.8 39.8-13.1 3.2-26.9 5.9-41.2 8 4.9-7.7 9.8-15.6 14.4-23.7 4.6-8 8.9-16.1 13-24.1zm-101.4 106.7c-9.3-9.6-18.6-20.3-27.8-32 9 .4 18.2.7 27.5.7 9.4 0 18.7-.2 27.8-.7-9 11.7-18.3 22.4-27.5 32zm-74.4-58.9c-14.2-2.1-27.9-4.7-41-7.9 3.7-12.9 8.3-26.2 13.5-39.5 4.1 8 8.4 16 13.1 24s9.5 15.8 14.4 23.4zm73.9-208.1c9.3 9.6 18.6 20.3 27.8 32-9-.4-18.2-.7-27.5-.7-9.4 0-18.7.2-27.8.7 9-11.7 18.3-22.4 27.5-32zm-74 58.9c-4.9 7.7-9.8 15.6-14.4 23.7-4.6 8-8.9 16-13 24-5.4-13.4-10-26.8-13.8-39.8 13.1-3.1 26.9-5.8 41.2-7.9zm-90.5 125.2c-35.4-15.1-58.3-34.9-58.3-50.6s22.9-35.6 58.3-50.6c8.6-3.7 18-7 27.7-10.1 5.7 19.6 13.2 40 22.5 60.9-9.2 20.8-16.6 41.1-22.2 60.6-9.9-3.1-19.3-6.5-28-10.2zm53.8 142.9c-13.6-7.8-19.5-37.5-14.9-75.7 1.1-9.4 2.9-19.3 5.1-29.4 19.6 4.8 41 8.5 63.5 10.9 13.5 18.5 27.5 35.3 41.6 50-32.6 30.3-63.2 46.9-84 46.9-4.5-.1-8.3-1-11.3-2.7zm237.2-76.2c4.7 38.2-1.1 67.9-14.6 75.8-3 1.8-6.9 2.6-11.5 2.6-20.7 0-51.4-16.5-84-46.6 14-14.7 28-31.4 41.3-49.9 22.6-2.4 44-6.1 63.6-11 2.3 10.1 4.1 19.8 5.2 29.1zm38.5-66.7c-8.6 3.7-18 7-27.7 10.1-5.7-19.6-13.2-40-22.5-60.9 9.2-20.8 16.6-41.1 22.2-60.6 9.9 3.1 19.3 6.5 28.1 10.2 35.4 15.1 58.3 34.9 58.3 50.6-.1 15.7-23 35.6-58.4 50.6z"
-				></path><circle cx="420.9" cy="296.5" r="45.7"></circle></g
-			></svg
-		>
-	</div>
-	<!-- Typescript: -->
-	<div class="skillCont">
-		<svg
-			aria-label="Typescript icon"
-			viewBox="0 0 256 256"
-			version="1.1"
-			xmlns="http://www.w3.org/2000/svg"
-			xmlns:xlink="http://www.w3.org/1999/xlink"
-			preserveAspectRatio="xMidYMid"
-			fill="#000000"
-			><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g
-				id="SVGRepo_tracerCarrier"
-				stroke-linecap="round"
-				stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier">
-				<g>
-					<polygon
-						fill="#007ACC"
-						transform="translate(128.000000, 128.000000) scale(1, -1) translate(-128.000000, -128.000000) "
-						points="0 128 0 0 128 0 256 0 256 128 256 256 128 256 0 256"
-					>
-					</polygon>
-					<path
-						d="M146.658132,223.436863 L146.739401,212.953054 L130.079084,212.953054 L113.418767,212.953054 L113.418767,165.613371 L113.418767,118.273689 L101.63464,118.273689 L89.8505126,118.273689 L89.8505126,165.613371 L89.8505126,212.953054 L73.1901951,212.953054 L56.5298776,212.953054 L56.5298776,223.233689 C56.5298776,228.922577 56.6517824,233.676863 56.8143221,233.798768 C56.9362269,233.961308 77.2130522,234.042577 101.797179,234.001943 L146.536227,233.880038 L146.658132,223.436863 Z"
-						fill="#FFFFFF"
-						transform="translate(101.634640, 176.142993) rotate(-180.000000) translate(-101.634640, -176.142993) "
-					>
-					</path>
-					<path
-						d="M206.566631,234.272145 C213.068219,232.646748 218.025679,229.761668 222.57679,225.048018 C224.933616,222.528653 228.428219,217.936907 228.712663,216.839764 C228.793933,216.514684 217.659965,209.037859 210.914568,204.852462 C210.670758,204.689922 209.69552,205.74643 208.598377,207.371827 C205.306949,212.166748 201.852981,214.239129 196.570441,214.604843 C188.809171,215.133097 183.811076,211.069605 183.851711,204.283573 C183.851711,202.292462 184.136155,201.114049 184.948854,199.488653 C186.65552,195.953414 189.825044,193.840399 199.7806,189.533097 C218.106949,181.649922 225.949489,176.448653 230.825679,169.053097 C236.270758,160.804208 237.489806,147.638494 233.792028,137.845478 C229.728536,127.199129 219.651076,119.966113 205.469489,117.568653 C201.080917,116.796589 190.678377,116.918494 185.964727,117.771827 C175.684092,119.600399 165.931711,124.679764 159.917743,131.343891 C157.560917,133.944526 152.969171,140.730557 153.253616,141.218176 C153.37552,141.380716 154.432028,142.030875 155.610441,142.721668 C156.748219,143.371827 161.05552,145.850557 165.119012,148.207383 L172.473933,152.474049 L174.01806,150.198494 C176.171711,146.907065 180.885362,142.396589 183.729806,140.893097 C191.897425,136.585795 203.112663,137.195319 208.639012,142.15278 C210.995838,144.30643 211.971076,146.541351 211.971076,149.83278 C211.971076,152.799129 211.605362,154.099446 210.061235,156.334367 C208.070123,159.178811 204.006631,161.576272 192.466314,166.574367 C179.259965,172.263256 173.571076,175.798494 168.369806,181.406113 C165.362822,184.656907 162.518377,189.858176 161.339965,194.206113 C160.364727,197.822621 160.120917,206.884208 160.892981,210.541351 C163.61552,223.300716 173.245996,232.199764 187.143139,234.841034 C191.653616,235.694367 202.137425,235.369287 206.566631,234.272145 Z"
-						fill="#FFFFFF"
-						transform="translate(194.578507, 176.190240) scale(1, -1) translate(-194.578507, -176.190240) "
-					>
-					</path>
-				</g>
-			</g></svg
-		>
-	</div>
-	<!-- Astro: -->
-	<div class="skillCont">
-		<svg
-			aria-label="Astro icon"
-			viewBox="0 0 85 107"
-			fill="none"
-			xmlns="http://www.w3.org/2000/svg"
-		>
-			<path
-				d="M27.5894 91.1365C22.7555 86.7178 21.3444 77.4335 23.3583 70.7072C26.8503 74.948 31.6888 76.2914 36.7005 77.0497C44.4375 78.2199 52.0359 77.7822 59.2232 74.2459C60.0454 73.841 60.8052 73.3027 61.7036 72.7574C62.378 74.714 62.5535 76.6892 62.318 78.6996C61.7452 83.5957 59.3086 87.3778 55.4332 90.2448C53.8835 91.3916 52.2437 92.4167 50.6432 93.4979C45.7262 96.8213 44.3959 100.718 46.2435 106.386C46.2874 106.525 46.3267 106.663 46.426 107C43.9155 105.876 42.0817 104.24 40.6845 102.089C39.2087 99.8193 38.5066 97.3081 38.4696 94.5909C38.4511 93.2686 38.4511 91.9345 38.2733 90.6309C37.8391 87.4527 36.3471 86.0297 33.5364 85.9478C30.6518 85.8636 28.37 87.6469 27.7649 90.4554C27.7187 90.6707 27.6517 90.8837 27.5847 91.1341L27.5894 91.1365Z"
-				fill="currentColor"></path>
-			<path
-				d="M27.5894 91.1365C22.7555 86.7178 21.3444 77.4335 23.3583 70.7072C26.8503 74.948 31.6888 76.2914 36.7005 77.0497C44.4375 78.2199 52.0359 77.7822 59.2232 74.2459C60.0454 73.841 60.8052 73.3027 61.7036 72.7574C62.378 74.714 62.5535 76.6892 62.318 78.6996C61.7452 83.5957 59.3086 87.3778 55.4332 90.2448C53.8835 91.3916 52.2437 92.4167 50.6432 93.4979C45.7262 96.8213 44.3959 100.718 46.2435 106.386C46.2874 106.525 46.3267 106.663 46.426 107C43.9155 105.876 42.0817 104.24 40.6845 102.089C39.2087 99.8193 38.5066 97.3081 38.4696 94.5909C38.4511 93.2686 38.4511 91.9345 38.2733 90.6309C37.8391 87.4527 36.3471 86.0297 33.5364 85.9478C30.6518 85.8636 28.37 87.6469 27.7649 90.4554C27.7187 90.6707 27.6517 90.8837 27.5847 91.1341L27.5894 91.1365Z"
-				fill="url(#paint0_linear_1_59)"></path>
-			<path
-				d="M0 69.5866C0 69.5866 14.3139 62.6137 28.6678 62.6137L39.4901 29.1204C39.8953 27.5007 41.0783 26.3999 42.4139 26.3999C43.7495 26.3999 44.9325 27.5007 45.3377 29.1204L56.1601 62.6137C73.1601 62.6137 84.8278 69.5866 84.8278 69.5866C84.8278 69.5866 60.5145 3.35233 60.467 3.21944C59.7692 1.2612 58.5911 0 57.0029 0H27.8274C26.2392 0 25.1087 1.2612 24.3634 3.21944C24.3108 3.34983 0 69.5866 0 69.5866Z"
-				fill="currentColor"></path>
-			<defs>
-				<linearGradient
-					id="paint0_linear_1_59"
-					x1="22.4702"
-					y1="107"
-					x2="69.1451"
-					y2="84.9468"
-					gradientUnits="userSpaceOnUse"
-				>
-					<stop stop-color="#D83333"></stop>
-					<stop offset="1" stop-color="#F041FF"></stop>
-				</linearGradient>
-			</defs>
-		</svg>
-	</div>
-	<!-- Django: -->
-	<!-- <div class="skillCont">
-		<svg
-			aria-label="Django icon"
-			viewBox="0 0 32 32"
-			xmlns="http://www.w3.org/2000/svg"
-			fill="#000000"
-			><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g
-				id="SVGRepo_tracerCarrier"
-				stroke-linecap="round"
-				stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"
-				><title>file_type_django</title><path
-					d="M14.135,4H18.1V22.169a26.218,26.218,0,0,1-5.143.535c-4.842-.005-7.362-2.168-7.362-6.322,0-4,2.673-6.6,6.816-6.6a6.448,6.448,0,0,1,1.724.2V4Zm0,9.142a3.992,3.992,0,0,0-1.337-.2c-2,0-3.163,1.223-3.163,3.366,0,2.087,1.107,3.239,3.138,3.239a9.355,9.355,0,0,0,1.362-.1v-6.3Z"
-					style="fill:#0C4B33"></path><path
-					d="M24.4,10.059v9.1c0,3.133-.235,4.639-.923,5.938A6.316,6.316,0,0,1,20.237,28l-3.678-1.733A5.708,5.708,0,0,0,19.7,23.638c.566-1.121.745-2.42.745-5.837V10.059Z"
-					style="fill:#0C4B33"></path><rect
-					x="20.441"
-					y="4.02"
-					width="3.964"
-					height="4.028"
-					style="fill:#0C4B33"></rect></g
-			></svg
-		>
-	</div> -->
-	<!-- Tailwind: -->
-	<div class="skillCont">
-		<svg
-			aria-label="Tailwind icon"
-			viewBox="0 0 32 32"
-			xmlns="http://www.w3.org/2000/svg"
-			fill="#000000"
-			><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g
-				id="SVGRepo_tracerCarrier"
-				stroke-linecap="round"
-				stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"
-				><title>file_type_tailwind</title><path
-					d="M9,13.7q1.4-5.6,7-5.6c5.6,0,6.3,4.2,9.1,4.9q2.8.7,4.9-2.1-1.4,5.6-7,5.6c-5.6,0-6.3-4.2-9.1-4.9Q11.1,10.9,9,13.7ZM2,22.1q1.4-5.6,7-5.6c5.6,0,6.3,4.2,9.1,4.9q2.8.7,4.9-2.1-1.4,5.6-7,5.6c-5.6,0-6.3-4.2-9.1-4.9Q4.1,19.3,2,22.1Z"
-					style="fill:#44a8b3"></path></g
-			></svg
-		>
-	</div>
-	<!-- ShadCN -->
-	<div class="skillCont">
-		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"
-			><rect width="256" height="256" fill="none"></rect><line
-				x1="208"
-				y1="128"
-				x2="128"
-				y2="208"
-				fill="none"
-				stroke="currentColor"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				stroke-width="32"></line><line
-				x1="192"
-				y1="40"
-				x2="40"
-				y2="192"
-				fill="none"
-				stroke="currentColor"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				stroke-width="32"></line></svg
-		>
-	</div>
-	<!-- Bootstrap -->
-	<!-- <div class="skillCont">
-		<svg
-			aria-label="Bootstrap icon"
-			xmlns="http://www.w3.org/2000/svg"
-			x="0px"
-			y="0px"
-			viewBox="0 0 48 48"
-		>
-			<linearGradient
-				id="Q_pn21O5LDDqwJlze0Upoa_g9mmSxx3SwAI_gr1"
-				x1="24"
-				x2="24"
-				y1="41"
-				y2="7"
-				gradientUnits="userSpaceOnUse"
-				><stop offset="0" stop-color="#643499"></stop><stop
-					offset=".011"
-					stop-color="#68369f"></stop><stop offset=".135" stop-color="#773db6"
-				></stop><stop offset=".193" stop-color="#8042c3"></stop><stop
-					offset=".248"
-					stop-color="#8343c8"></stop><stop offset=".388" stop-color="#8444c9"
-				></stop><stop offset=".732" stop-color="#9751d2"></stop><stop
-					offset=".997"
-					stop-color="#9c55d4"></stop><stop offset=".998" stop-color="#9c55d4"
-				></stop><stop offset="1" stop-color="#9c55d4"></stop></linearGradient
-			><path
-				fill="url(#Q_pn21O5LDDqwJlze0Upoa_g9mmSxx3SwAI_gr1)"
-				d="M7.373,11.443C7.293,9.132,9.094,7,11.529,7h24.946c2.435,0,4.236,2.132,4.155,4.443	c-0.077,2.221,0.023,5.097,0.747,7.443c0.681,2.207,1.801,3.652,3.593,3.981c0.206,0.038,0.363,0.205,0.363,0.415v1.438	c0,0.21-0.157,0.377-0.363,0.415c-1.792,0.328-2.912,1.773-3.593,3.981c-0.724,2.345-0.824,5.222-0.747,7.443	C40.71,38.868,38.909,41,36.475,41H11.529c-2.434,0-4.236-2.132-4.155-4.443c0.077-2.221-0.023-5.097-0.747-7.443	c-0.681-2.207-1.804-3.652-3.596-3.981c-0.206-0.038-0.363-0.205-0.363-0.415v-1.438c0-0.21,0.157-0.377,0.363-0.415	c1.792-0.328,2.915-1.773,3.596-3.981C7.35,16.54,7.451,13.664,7.373,11.443z"
-			></path><path
-				fill="#fff"
-				d="M27.073,23.464v-0.028c1.853-0.32,3.299-2.057,3.299-3.97c0-1.352-0.52-2.498-1.504-3.312	c-0.981-0.812-2.357-1.241-3.981-1.241H17.45V33.08h7.475c1.942,0,3.555-0.474,4.663-1.372c1.109-0.899,1.696-2.207,1.696-3.783	C31.283,25.544,29.593,23.756,27.073,23.464z M23.59,22.608h-3.181V17.29h3.784c2.076,0,3.219,0.911,3.219,2.565	C27.413,21.63,26.055,22.608,23.59,22.608z M20.409,24.834h3.759c2.716,0,4.092,0.981,4.092,2.916c0,1.932-1.357,2.953-3.925,2.953	h-3.926V24.834z"
-			></path>
-		</svg>
-	</div> -->
-	<!-- Python: -->
-	<!-- <div class="skillCont">
-		<svg
-			aria-label="Python icon"
-			viewBox="0 0 32 32"
-			xmlns="http://www.w3.org/2000/svg"
-			xmlns:xlink="http://www.w3.org/1999/xlink"
-			fill="#000000"
-			><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g
-				id="SVGRepo_tracerCarrier"
-				stroke-linecap="round"
-				stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"
-				><defs
-					><linearGradient
-						id="a"
-						x1="-133.268"
-						y1="-202.91"
-						x2="-133.198"
-						y2="-202.84"
-						gradientTransform="translate(25243.061 38519.17) scale(189.38 189.81)"
-						gradientUnits="userSpaceOnUse"
-						><stop offset="0" stop-color="#387eb8"></stop><stop
-							offset="1"
-							stop-color="#366994"></stop></linearGradient
-					><linearGradient
-						id="b"
-						x1="-133.575"
-						y1="-203.203"
-						x2="-133.495"
-						y2="-203.133"
-						gradientTransform="translate(25309.061 38583.42) scale(189.38 189.81)"
-						gradientUnits="userSpaceOnUse"
-						><stop offset="0" stop-color="#ffe052"></stop><stop
-							offset="1"
-							stop-color="#ffc331"></stop></linearGradient
-					></defs
-				><title>file_type_python</title><path
-					d="M15.885,2.1c-7.1,0-6.651,3.07-6.651,3.07V8.36h6.752v1H6.545S2,8.8,2,16.005s4.013,6.912,4.013,6.912H8.33V19.556s-.13-4.013,3.9-4.013h6.762s3.772.06,3.772-3.652V5.8s.572-3.712-6.842-3.712h0ZM12.153,4.237a1.214,1.214,0,1,1-1.183,1.244v-.02a1.214,1.214,0,0,1,1.214-1.214h0Z"
-					style="fill:url(#a)"></path><path
-					d="M16.085,29.91c7.1,0,6.651-3.08,6.651-3.08V23.65H15.985v-1h9.47S30,23.158,30,15.995s-4.013-6.912-4.013-6.912H23.64V12.4s.13,4.013-3.9,4.013H12.975S9.2,16.356,9.2,20.068V26.2s-.572,3.712,6.842,3.712h.04Zm3.732-2.147A1.214,1.214,0,1,1,21,26.519v.03a1.214,1.214,0,0,1-1.214,1.214h.03Z"
-					style="fill:url(#b)"></path></g
-			></svg
-		>
-	</div> -->
-
-	<!-- CSS -->
-	<!-- <div class="skillCont">
-		<svg
-			aria-label="CSS3 icon"
-			viewBox="0 0 32 32"
-			fill="none"
-			xmlns="http://www.w3.org/2000/svg"
-			><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g
-				id="SVGRepo_tracerCarrier"
-				stroke-linecap="round"
-				stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier">
-				<path d="M6 28L4 3H28L26 28L16 31L6 28Z" fill="#1172B8"></path>
-				<path d="M26 5H16V29.5L24 27L26 5Z" fill="#33AADD"></path>
-				<path
-					d="M19.5 17.5H9.5L9 14L17 11.5H9L8.5 8.5H24L23.5 12L17 14.5H23L22 24L16 26L10 24L9.5 19H12.5L13 21.5L16 22.5L19 21.5L19.5 17.5Z"
-					fill="white"></path>
-			</g></svg
-		>
-	</div> -->
-	<!-- Postgresql -->
-	<!-- <div class="skillCont">
-		<svg
-			aria-label="PostgreSQL icon"
-			xmlns="http://www.w3.org/2000/svg"
-			viewBox="0 0 432.071 445.383"
-			xml:space="preserve"
-		>
-			<g
-				id="orginal"
-				style="fill-rule:nonzero;clip-rule:nonzero;stroke:#000000;stroke-miterlimit:4;"
-			>
-			</g>
-			<g
-				id="Layer_x0020_3"
-				style="fill-rule:nonzero;clip-rule:nonzero;fill:none;stroke:#FFFFFF;stroke-width:12.4651;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;"
-			>
-				<path
-					style="fill:#000000;stroke:#000000;stroke-width:37.3953;stroke-linecap:butt;stroke-linejoin:miter;"
-					d="M323.205,324.227c2.833-23.601,1.984-27.062,19.563-23.239l4.463,0.392c13.517,0.615,31.199-2.174,41.587-7c22.362-10.376,35.622-27.7,13.572-23.148c-50.297,10.376-53.755-6.655-53.755-6.655c53.111-78.803,75.313-178.836,56.149-203.322    C352.514-5.534,262.036,26.049,260.522,26.869l-0.482,0.089c-9.938-2.062-21.06-3.294-33.554-3.496c-22.761-0.374-40.032,5.967-53.133,15.904c0,0-161.408-66.498-153.899,83.628c1.597,31.936,45.777,241.655,98.47,178.31    c19.259-23.163,37.871-42.748,37.871-42.748c9.242,6.14,20.307,9.272,31.912,8.147l0.897-0.765c-0.281,2.876-0.157,5.689,0.359,9.019c-13.572,15.167-9.584,17.83-36.723,23.416c-27.457,5.659-11.326,15.734-0.797,18.367c12.768,3.193,42.305,7.716,62.268-20.224    l-0.795,3.188c5.325,4.26,4.965,30.619,5.72,49.452c0.756,18.834,2.017,36.409,5.856,46.771c3.839,10.36,8.369,37.05,44.036,29.406c29.809-6.388,52.6-15.582,54.677-101.107"
-				></path>
-				<path
-					style="fill:#336791;stroke:none;"
-					d="M402.395,271.23c-50.302,10.376-53.76-6.655-53.76-6.655c53.111-78.808,75.313-178.843,56.153-203.326c-52.27-66.785-142.752-35.2-144.262-34.38l-0.486,0.087c-9.938-2.063-21.06-3.292-33.56-3.496c-22.761-0.373-40.026,5.967-53.127,15.902    c0,0-161.411-66.495-153.904,83.63c1.597,31.938,45.776,241.657,98.471,178.312c19.26-23.163,37.869-42.748,37.869-42.748c9.243,6.14,20.308,9.272,31.908,8.147l0.901-0.765c-0.28,2.876-0.152,5.689,0.361,9.019c-13.575,15.167-9.586,17.83-36.723,23.416    c-27.459,5.659-11.328,15.734-0.796,18.367c12.768,3.193,42.307,7.716,62.266-20.224l-0.796,3.188c5.319,4.26,9.054,27.711,8.428,48.969c-0.626,21.259-1.044,35.854,3.147,47.254c4.191,11.4,8.368,37.05,44.042,29.406c29.809-6.388,45.256-22.942,47.405-50.555    c1.525-19.631,4.976-16.729,5.194-34.28l2.768-8.309c3.192-26.611,0.507-35.196,18.872-31.203l4.463,0.392c13.517,0.615,31.208-2.174,41.591-7c22.358-10.376,35.618-27.7,13.573-23.148z"
-				></path>
-				<path
-					d="M215.866,286.484c-1.385,49.516,0.348,99.377,5.193,111.495c4.848,12.118,15.223,35.688,50.9,28.045c29.806-6.39,40.651-18.756,45.357-46.051c3.466-20.082,10.148-75.854,11.005-87.281"
-				></path>
-				<path
-					d="M173.104,38.256c0,0-161.521-66.016-154.012,84.109c1.597,31.938,45.779,241.664,98.473,178.316c19.256-23.166,36.671-41.335,36.671-41.335"
-				></path>
-				<path
-					d="M260.349,26.207c-5.591,1.753,89.848-34.889,144.087,34.417c19.159,24.484-3.043,124.519-56.153,203.329"
-				></path>
-				<path
-					style="stroke-linejoin:bevel;"
-					d="M348.282,263.953c0,0,3.461,17.036,53.764,6.653c22.04-4.552,8.776,12.774-13.577,23.155c-18.345,8.514-59.474,10.696-60.146-1.069c-1.729-30.355,21.647-21.133,19.96-28.739c-1.525-6.85-11.979-13.573-18.894-30.338    c-6.037-14.633-82.796-126.849,21.287-110.183c3.813-0.789-27.146-99.002-124.553-100.599c-97.385-1.597-94.19,119.762-94.19,119.762"
-				></path>
-				<path
-					d="M188.604,274.334c-13.577,15.166-9.584,17.829-36.723,23.417c-27.459,5.66-11.326,15.733-0.797,18.365c12.768,3.195,42.307,7.718,62.266-20.229c6.078-8.509-0.036-22.086-8.385-25.547c-4.034-1.671-9.428-3.765-16.361,3.994z"
-				></path>
-				<path
-					d="M187.715,274.069c-1.368-8.917,2.93-19.528,7.536-31.942c6.922-18.626,22.893-37.255,10.117-96.339c-9.523-44.029-73.396-9.163-73.436-3.193c-0.039,5.968,2.889,30.26-1.067,58.548c-5.162,36.913,23.488,68.132,56.479,64.938"
-				></path>
-				<path
-					style="fill:#FFFFFF;stroke-width:4.155;stroke-linecap:butt;stroke-linejoin:miter;"
-					d="M172.517,141.7c-0.288,2.039,3.733,7.48,8.976,8.207c5.234,0.73,9.714-3.522,9.998-5.559c0.284-2.039-3.732-4.285-8.977-5.015c-5.237-0.731-9.719,0.333-9.996,2.367z"
-				></path>
-				<path
-					style="fill:#FFFFFF;stroke-width:2.0775;stroke-linecap:butt;stroke-linejoin:miter;"
-					d="M331.941,137.543c0.284,2.039-3.732,7.48-8.976,8.207c-5.238,0.73-9.718-3.522-10.005-5.559c-0.277-2.039,3.74-4.285,8.979-5.015c5.239-0.73,9.718,0.333,10.002,2.368z"
-				></path>
-				<path
-					d="M350.676,123.432c0.863,15.994-3.445,26.888-3.988,43.914c-0.804,24.748,11.799,53.074-7.191,81.435"
-				></path>
-				<path style="stroke-width:3;" d="M0,60.232"></path>
-			</g>
-		</svg>
-	</div> -->
-	<!-- PagesCMS -->
-	<!-- <div class="skillCont">
-		<svg
-			aria-label="PagesCMS icon"
-			viewBox="0 0 24 24"
-			fill="#FFF"
-			xmlns="http://www.w3.org/2000/svg"
-		>
-			<path
-				d="M0 4.8C0 2.14903 2.14903 0 4.8 0H12.0118C13.2848 0 14.5057 0.505713 15.4059 1.40589L22.5941 8.59411C23.4943 9.49429 24 10.7152 24 11.9882V19.2C24 21.851 21.851 24 19.2 24H4.8C2.14903 24 0 21.851 0 19.2V4.8Z"
-			></path>
-		</svg>
-	</div> -->
-
-	<!-- Additional skills: -->
-
-	<!-- <div class="skillCont"></div> -->
-	<!-- <div class="skillCont"></div> -->
-	<!-- <div class="skillCont"></div> -->
-	<!-- <div class="skillCont"></div> -->
-	<!-- <div class="skillCont"></div> -->
+					<svg viewBox="0 0 24 24" fill={color ?? 'currentColor'} aria-hidden="true">
+						<path d={icon.path} />
+					</svg>
+					<span class="skillLabel">{name}</span>
+				</li>
+			))
+		}
+	</ul>
 </div>
 
 <script src="../scripts/skillAnimation.ts"></script>
+
+<style>
+	#skillBanner {
+		--size: 4.5rem;
+		--radius: 10rem;
+		position: relative;
+		width: 15rem;
+		height: 6.75rem;
+		flex-shrink: 0;
+	}
+
+	@media (width >= 64rem) {
+		#skillBanner {
+			--size: 6rem;
+			--radius: 13.5rem;
+			width: 20rem;
+			height: 9rem;
+		}
+	}
+
+	.barrel {
+		position: absolute;
+		top: 0.5rem;
+		left: 50%;
+		height: calc(var(--radius) * 2);
+		transform: rotate(calc(var(--turn, 0) * -360deg / var(--count)));
+		transform-origin: 0 var(--radius);
+		/* Overshoots slightly, then settles, like a chamber clicking into place */
+		transition: transform 1400ms cubic-bezier(0.5, 0, 0.2, 1.18);
+	}
+
+	.chamber {
+		position: absolute;
+		top: 0;
+		left: -4rem;
+		display: flex;
+		width: 8rem;
+		justify-content: center;
+		opacity: 0;
+		pointer-events: none; /* The hidden ones hang well below the wheel */
+		transform: rotate(calc(var(--i) * 360deg / var(--count)));
+		transform-origin: 50% var(--radius);
+		transition: opacity 1100ms ease-in-out;
+	}
+
+	.chamber svg {
+		width: var(--size);
+		height: var(--size);
+		transform: scale(0.65);
+		transition: transform 1400ms ease-in-out;
+	}
+
+	.chamber.near {
+		opacity: 0.4;
+	}
+
+	.chamber.active {
+		opacity: 1;
+	}
+
+	.chamber.active svg {
+		transform: none;
+	}
+
+	/* Always there for screen readers. Fades in once the wheel has been held on a logo for a second */
+	.skillLabel {
+		position: absolute;
+		top: calc(var(--size) + 0.5rem);
+		font-family: var(--font-eurostile);
+		font-size: 0.75rem;
+		font-weight: 700;
+		line-height: 1;
+		white-space: nowrap;
+		opacity: 0;
+		transition: opacity 200ms ease-in-out;
+	}
+
+	#skillBanner:hover .active .skillLabel {
+		opacity: 1;
+		transition: opacity 600ms ease-in-out 1000ms;
+	}
+
+	@media (width >= 64rem) {
+		.skillLabel {
+			font-size: 0.875rem;
+		}
+	}
+
+	/* No turning wheel: show the whole set, still */
+	@media (prefers-reduced-motion: reduce) {
+		#skillBanner {
+			height: auto;
+		}
+
+		.barrel {
+			position: static;
+			display: flex;
+			height: auto;
+			flex-wrap: wrap;
+			justify-content: flex-end;
+			gap: 1rem;
+			transform: none;
+		}
+
+		.chamber,
+		.chamber.near {
+			position: static;
+			width: auto;
+			opacity: 1;
+			transform: none;
+		}
+
+		.chamber svg {
+			width: 1.75rem;
+			height: 1.75rem;
+			transform: none;
+		}
+
+		#skillBanner:hover .active .skillLabel {
+			opacity: 0;
+		}
+	}
+</style>

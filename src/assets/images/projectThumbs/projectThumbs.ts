@@ -1,6 +1,8 @@
 export const projectThumbs = {
-    "dana-lbg": import("./dana-lbg.webp"),
-    "terra-java": import("./terra-java.png"),
-    "message-board": import("./message-board-header.jpg"),
+    "coaching-masters": import("./coaching-masters-diamond.webp"),
+    "localish": import("./localish-logo.webp"),
+    "dana-lbg": import("./dana-site.webp"),
+    "terra-java": import("./terra-java-site.webp"),
+    "message-board": import("./message-board-site.webp"),
     // Other images
 }

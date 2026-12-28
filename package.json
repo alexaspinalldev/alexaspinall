@@ -16,7 +16,9 @@
     "tailwindcss": "^4.0.9"
   },
   "devDependencies": {
-    "tailwindcss-intersect": "^2.2.0",
-    "tailwindcss-motion": "^1.1.0"
+    "simple-icons": "^16.42.0"
+  },
+  "overrides": {
+    "vite": "^6.4.6"
   }
 }

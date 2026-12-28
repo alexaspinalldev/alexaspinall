@@ -1,20 +1,21 @@
 ---
-// Props
-const { href, onClick, variant, label, svg } = Astro.props
+// Props. expanded keeps the label showing instead of waiting for hover
+const { href, onClick, variant, label, svg, expanded = false } = Astro.props
 
 // Tailwind Styles
-const baseStyles =
-	'p-3 md:p-4 rounded-full transition-[width] ease-in-out flex items-center justify-start overflow-hidden shadow-md md:w-[3.5rem] focusExpand border-[0.25px] border-white dark:border-gray-600'
-const labelStyles = 'text-md font-semibold leading-[1.5rem] text-nowrap ml-[1.1rem] hidden md:block'
-const iconStyles = 'btnIconCont'
 const variants: { [key: string]: string } = {
-	btnblue: 'bg-gradient-to-tl from-blue-500 to-blue-400 text-white fill-white',
-	btnorange: 'bg-gradient-to-tl from-amber-600 to-amber-500 text-white fill-white',
-	btnred: 'bg-gradient-to-tl from-red-500 to-red-400 text-white fill-white',
-	btnblack: 'bg-gradient-to-tl from-black to-gray-700 text-white fill-white',
-	btninsta: 'instaBg text-white fill-white'
-	// bg-gradient-to-bl from-violet-600 via-rose-500 to-yellow-300
+	btnblue: 'linkedinBg text-white',
+	btnorange: 'contactBg text-[#0b1a2f]',
+	btnred: 'bg-red-600 text-white',
+	btnblack: 'githubBg text-white',
+	btninsta: 'instaBg text-white'
 }
+const styles = [
+	'socialBtn inline-flex shrink-0 cursor-pointer items-center rounded-full',
+	variants[variant],
+	expanded && 'expanded'
+]
+const labelStyles = 'text-[0.9375rem] font-medium'
 
 const icons: { [key: string]: string } = {
 	LinkedIn: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"> <rect x="15" y="85" width="50" height="160"/> <circle cx="40" cy="40" r="25"/> <path d="M178 85c-29 0-47 16-50 27V85h-56v160h56v-87c0-5-1-10 1-14 4-10 12-20 28-20 20 0 28 15 28 37v84h56v-89c0-50-28-73-64-73z"/> </svg>`,
@@ -29,51 +30,26 @@ const icons: { [key: string]: string } = {
 	href ? (
 		<a
 			href={href}
-			class={`${baseStyles} ${variants[variant]}`}
+			class:list={styles}
 			target="_blank"
 			rel="noopener"
-			aria-label={label}
-			tabindex="0"
+			aria-label={`${label} (opens in a new tab)`}
 		>
-			<span class={iconStyles} set:html={icons[svg]} />
-			<span class={labelStyles}>{label}</span>
+			<span class="btnIconCont" aria-hidden="true" set:html={icons[svg]} />
+			<span class="btnLabel" aria-hidden="true">
+				<span class={labelStyles}>
+					<span class="block pr-5">{label}</span>
+				</span>
+			</span>
 		</a>
 	) : (
-		<button
-			class={`${baseStyles} ${variants[variant]} cursor-pointer`}
-			onclick={onClick}
-			aria-label={label}
-			type="button"
-			tabindex="0"
-		>
-			<span class={iconStyles} set:html={icons[svg]} />
-			<span class={labelStyles}>{label}</span>
+		<button class:list={styles} onclick={onClick} aria-label={label} type="button">
+			<span class="btnIconCont" aria-hidden="true" set:html={icons[svg]} />
+			<span class="btnLabel" aria-hidden="true">
+				<span class={labelStyles}>
+					<span class="block pr-5">{label}</span>
+				</span>
+			</span>
 		</button>
 	)
 }
-
-<script>
-	const buttons = document.querySelectorAll('.focusExpand')
-
-	buttons.forEach((el) => {
-		el.addEventListener('focus', toggleWidth)
-		el.addEventListener('blur', toggleWidthOff)
-		el.addEventListener('mouseenter', toggleWidth)
-		el.addEventListener('mouseleave', toggleWidthOff)
-	})
-
-	function toggleWidth(event: Event) {
-		const el = event.currentTarget as HTMLElement
-		if (el) {
-			let maxWidth = el.scrollWidth
-			el.style.width = `${maxWidth}px`
-		}
-	}
-
-	function toggleWidthOff(event: Event) {
-		const el = event.currentTarget as HTMLElement
-		if (el) {
-			el.style.width = ''
-		}
-	}
-</script>

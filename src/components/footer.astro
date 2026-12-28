@@ -1,23 +1,40 @@
 ---
-
+import Button from '../components/button.astro'
 ---
 
-<footer class="flex text-sm gap-4 p-1 justify-center items-center font-eurostile-regular">
-	<div>
-		Website by
-		<!-- <a href="https://github.com/alexaspinalldev"
-			aria-label="Alex Aspinall's Github account (opens in a new tab)"
-			target="_blank"> -->
-		Alex Aspinall
-		<!-- </a>  -->
-		©
-		<span id="year"></span>
+<footer class="on-dark bg-navy text-white">
+	<div
+		class="edge flex flex-col items-start gap-8 py-12 md:flex-row md:items-center md:justify-between md:py-16"
+	>
+		<h2 class="heading text-section">
+			<span class="u-blue">Let's work</span>
+			<span class="u-amber">together</span>
+		</h2>
+		<Button
+			onClick="contactModal.showModal()"
+			variant="btnorange"
+			expanded
+			label="Contact me"
+			svg="Mail"
+		/>
 	</div>
-	<!-- <div>|</div> -->
-	<!-- <div>
-          <a href="https://github.com/alexaspinalldev/Terra-Java/blob/main/README.md"
-            aria-label="View the README for this project (opens in a new tab)" target="_blank">Read Me</a>
-        </div> -->
+	<div class="edge pb-8 text-sm text-white/75">
+		<div>
+			Website by
+			<!-- <a href="https://github.com/alexaspinalldev"
+				aria-label="Alex Aspinall's Github account (opens in a new tab)"
+				target="_blank"> -->
+			Alex Aspinall
+			<!-- </a>  -->
+			©
+			<span id="year"></span>
+		</div>
+		<!-- <div>|</div> -->
+		<!-- <div>
+	          <a href="https://github.com/alexaspinalldev/Terra-Java/blob/main/README.md"
+	            aria-label="View the README for this project (opens in a new tab)" target="_blank">Read Me</a>
+	        </div> -->
+	</div>
 </footer>
 
 <script>

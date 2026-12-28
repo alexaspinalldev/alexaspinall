@@ -11,81 +11,38 @@ import AASoutherdown from '../assets/images/carouselItems/aa-southerndown.webp'
 import AAGig from '../assets/images/carouselItems/aa-gig.webp'
 import AAChurros from '../assets/images/carouselItems/aa-churros.webp'
 import '@glidejs/glide/dist/css/glide.core.min.css'
+
+const photos = [
+	{ src: AABali, alt: 'Alex in Bali' },
+	{ src: AABattersea, alt: 'Alex in Battersea', position: 'object-top' },
+	{ src: AACigar, alt: 'Alex with a cigar' },
+	{ src: AAMirror, alt: 'Alex in a mirror' },
+	{ src: AANice, alt: 'Alex in Nice' },
+	{ src: AAField, alt: 'Alex outstanding in his field' },
+	{ src: AARiga, alt: 'Alex in Riga' },
+	{ src: AASoutherdown, alt: 'Alex in Southerndown' },
+	{ src: AAGig, alt: 'Alex playing at a festival' },
+	{ src: AAChurros, alt: 'Alex enjoying churros in the rain' }
+]
 ---
 
-<div class="glide intersect:motion-preset-fade intersect-once">
+<div class="glide photoWell">
 	<div class="glide__track" data-glide-el="track">
 		<ul class="glide__slides">
-			<li class="overflow-hidden glide__slide aspect-square rounded-3xl">
-				<Image
-					loading="eager"
-					src={AABali}
-					class="object-cover object-center w-full h-full rounded-3xl"
-					alt="Alex in Bali"
-				/>
-			</li>
-			<li class="overflow-hidden glide__slide aspect-square rounded-3xl">
-				<Image
-					src={AABattersea}
-					class="object-cover object-top w-full h-full rounded-3xl"
-					alt="Alex in Battersea"
-				/>
-			</li>
-			<li class="overflow-hidden glide__slide aspect-square rounded-3xl">
-				<Image
-					src={AACigar}
-					class="object-cover object-center w-full h-full rounded-3xl"
-					alt="Alex with a cigar"
-				/>
-			</li>
-			<li class="overflow-hidden glide__slide aspect-square rounded-3xl">
-				<Image
-					src={AAMirror}
-					class="object-cover object-center w-full h-full rounded-3xl"
-					alt="Alex in a mirror"
-				/>
-			</li>
-			<li class="overflow-hidden glide__slide aspect-square rounded-3xl">
-				<Image
-					src={AANice}
-					class="object-cover object-center w-full h-full rounded-3xl"
-					alt="Alex in Nice"
-				/>
-			</li>
-			<li class="overflow-hidden glide__slide aspect-square rounded-3xl">
-				<Image
-					src={AAField}
-					class="object-cover object-center w-full h-full rounded-3xl"
-					alt="Alex outstanding in his field"
-				/>
-			</li>
-			<li class="overflow-hidden glide__slide aspect-square rounded-3xl">
-				<Image
-					src={AARiga}
-					class="object-cover object-center w-full h-full rounded-3xl"
-					alt="Alex in Riga"
-				/>
-			</li>
-			<li class="overflow-hidden glide__slide aspect-square rounded-3xl">
-				<Image
-					src={AASoutherdown}
-					class="object-cover object-center w-full h-full rounded-3xl"
-					alt="Alex in Southerndown"
-				/>
-			</li>
-			<li class="overflow-hidden glide__slide aspect-square rounded-3xl">
-				<Image
-					src={AAGig}
-					class="object-cover object-center w-full h-full rounded-3xl"
-					alt="Alex playing at a festival"
-				/>
-			</li><li class="overflow-hidden glide__slide aspect-square rounded-3xl">
-				<Image
-					src={AAChurros}
-					class="object-cover object-center w-full h-full rounded-3xl"
-					alt="Alex enjoying churros in the rain"
-				/>
-			</li>
+			{
+				photos.map(({ src, alt, position = 'object-center' }) => (
+					<li class="glide__slide aspect-square overflow-hidden md:aspect-4/5">
+						<Image
+							loading="lazy"
+							src={src}
+							widths={[480, 720, 960, 1200]}
+							sizes="(min-width: 80rem) 28rem, (min-width: 48rem) 36vw, 90vw"
+							class:list={['h-full w-full object-cover', position]}
+							alt={alt}
+						/>
+					</li>
+				))
+			}
 		</ul>
 	</div>
 </div>
@@ -96,7 +53,8 @@ import '@glidejs/glide/dist/css/glide.core.min.css'
 
 	const glide = new Glide('.glide', {
 		type: 'carousel',
-		autoplay: 5000,
+		// No autoplay for people who've asked for reduced motion
+		autoplay: matchMedia('(prefers-reduced-motion: reduce)').matches ? false : 5000,
 		hoverpause: true,
 		perView: 1,
 		animationDuration: 2000,
