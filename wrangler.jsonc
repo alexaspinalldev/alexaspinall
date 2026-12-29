@@ -1,0 +1,10 @@
+{
+	"$schema": "https://unpkg.com/wrangler/config-schema.json",
+	// Plain static hosting. Without this file Cloudflare guesses a setup on main, and branch builds fail
+	"name": "alexaspinall",
+	"compatibility_date": "2026-12-17",
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "404-page"
+	}
+}
