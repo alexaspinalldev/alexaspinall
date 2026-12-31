@@ -17,6 +17,7 @@ import {
 } from 'simple-icons'
 import unistyles from '../assets/images/skills/unistyles.png'
 
+// Changing this list? Update knowsAbout in Base.astro too, which tells search engines the same thing.
 // Black logos leave color out so they follow the theme. Logos missing from simple-icons use image instead of icon.
 // Solid and Meta are a lighter brand blue than the simple-icons one, which gets lost on the navy
 const skills = [
@@ -52,7 +53,8 @@ const skills = [
 <!-- The list is a wheel centred below the visible area. Turning it brings the next logo up over the top, with its neighbours peeking in on either side. It starts on a blank, so the last logo doesn't peek in until the wheel gets round to it.
      Logos sit 45 degrees apart however many there are. Past eight they'd overlap, but only three ever show, and the script moves each one into place just before it's due -->
 <div id="skillBanner">
-	<ul class="barrel">
+	<!-- Safari stops announcing unstyled lists as lists without the role -->
+	<ul class="barrel" role="list" aria-label="Skills">
 		{
 			skills.map(({ name, detail, icon, image, color }, i) => (
 				<li
