@@ -7,7 +7,7 @@ Panels and cards floating over a fixed dotted background, in white or dark blue,
 - The favicon and `public/og.jpg` (the link preview) are both crops of the dark header sheen. Remake them if the header changes.
 - Dark is the default for every new visitor, whatever their device is set to. The knob switches to light, and the choice is remembered.
 - In dark mode everything shares one navy hue: the dotted backdrop is the darkest and most muted, and the panels and cards sit a step lighter. `surface` is for panels and cards, `band` for hovers.
-- Text is `ink`, or `ink-soft` for blurbs and meta.
+- Text is `ink`, or `ink-soft` for the About Me text, blurbs and meta.
 - `brand-amber` is the contact colour, always with dark text (white on amber fails contrast).
 - `brand-blue` is for underlines and focus rings.
 - The hero panel carries a diagonal sheen (`hero-sheen`) with still film grain over it, behind the text. It's the only gradient surface apart from the social links and theme knob.
