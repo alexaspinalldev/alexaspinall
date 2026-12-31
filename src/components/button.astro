@@ -1,5 +1,5 @@
 ---
-// Props. expanded keeps the label showing instead of waiting for hover
+// Props. expanded keeps the label showing instead of waiting for hover. The plain variant is just the icon, for links on dark regions
 const { href, onClick, variant, label, svg, expanded = false } = Astro.props
 
 // Tailwind Styles
@@ -8,10 +8,12 @@ const variants: { [key: string]: string } = {
 	btnorange: 'contactBg text-[#0b1a2f]',
 	btnred: 'bg-red-600 text-white',
 	btnblack: 'githubBg text-white',
-	btninsta: 'instaBg text-white'
+	btninsta: 'instaBg text-white',
+	plain: 'text-white/75 transition-colors poi:text-white'
 }
 const styles = [
-	'socialBtn inline-flex shrink-0 cursor-pointer items-center rounded-full',
+	'inline-flex shrink-0 cursor-pointer items-center rounded-full',
+	variant !== 'plain' && 'socialBtn',
 	variants[variant],
 	expanded && 'expanded'
 ]
@@ -36,11 +38,13 @@ const icons: { [key: string]: string } = {
 			aria-label={`${label} (opens in a new tab)`}
 		>
 			<span class="btnIconCont" aria-hidden="true" set:html={icons[svg]} />
-			<span class="btnLabel" aria-hidden="true">
-				<span class={labelStyles}>
-					<span class="block pr-5">{label}</span>
+			{variant !== 'plain' && (
+				<span class="btnLabel" aria-hidden="true">
+					<span class={labelStyles}>
+						<span class="block pr-5">{label}</span>
+					</span>
 				</span>
-			</span>
+			)}
 		</a>
 	) : (
 		<button class:list={styles} onclick={onClick} aria-label={label} type="button">

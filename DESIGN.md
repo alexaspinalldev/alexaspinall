@@ -36,7 +36,7 @@ The two-tone underline: `.u-blue` on the first part of a heading, `.u-amber` on 
 - On load the name fades in from the left, then the job title. The skill wheel starts blank and rolls its first logo in after them.
 - The hero sheen tilts up to 8° either way, following the mouse across the header, and eases back to 115° when it leaves. The grain stays still.
 - Each section below the header fades in once, the first time it's scrolled to. The footer doesn't.
-- Social links open out to show their label on hover or keyboard focus.
+- Social links open out to show their label on hover or keyboard focus. The footer repeats them in the same order as plain white icons, after a contact button whose label always shows.
 - The theme switch is a vintage hi-fi knob: ridged black grip, spun aluminium cap, printed scale with the selected end in amber. The grip and pointer turn; the highlights and shadow stay still.
 - Skills sit under the end of the name, on a wheel that turns like a revolver's barrel. One is in focus, with the previous and next peeking in, dimmed. Hold the pointer on it for a second and the logo's name fades in underneath. The logos come from `simple-icons`; edit the list in `skillBanner.astro`.
 - The photo carousel is sunk into its card with an even inset shadow. The photos themselves stay untouched: no grain, fading or film-strip props.

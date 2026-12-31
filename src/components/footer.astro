@@ -4,21 +4,29 @@ import Button from '../components/button.astro'
 
 <footer class="on-dark bg-navy text-white">
 	<div
-		class="edge flex flex-col items-start gap-8 py-12 md:flex-row md:items-center md:justify-between md:py-16"
+		class="edge flex flex-col items-start gap-6 pt-8 pb-5 md:flex-row md:items-center md:justify-between"
 	>
 		<h2 class="heading text-section">
 			<span class="u-blue">Let's work</span>
 			<span class="u-amber">together</span>
 		</h2>
-		<Button
-			onClick="contactModal.showModal()"
-			variant="btnorange"
-			expanded
-			label="Contact me"
-			svg="Mail"
-		/>
+		<!-- Same order as the header. The negative margin lines the last icon up with the page edge -->
+		<div class="flex items-center gap-2 md:-mr-3.5">
+			<Button
+				onClick="contactModal.showModal()"
+				variant="btnorange"
+				expanded
+				label="Contact me"
+				svg="Mail"
+			/>
+			<div class="flex">
+				<Button href="https://github.com/alexaspinalldev/" variant="plain" label="GitHub" svg="Github" />
+				<Button href="https://www.linkedin.com/in/alexaspinalldev/" variant="plain" label="LinkedIn" svg="LinkedIn" />
+				<Button href="https://www.instagram.com/alexaspinall/" variant="plain" label="Instagram" svg="Instagram" />
+			</div>
+		</div>
 	</div>
-	<div class="edge pb-8 text-sm text-white/75">
+	<div class="edge pb-6 text-sm text-white/75">
 		<div>
 			Website by
 			<!-- <a href="https://github.com/alexaspinalldev"
