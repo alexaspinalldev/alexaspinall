@@ -40,17 +40,13 @@ const skills = [
 ]
 ---
 
-<!-- The list is a wheel centred below the visible area. Turning it brings the next logo up over the top, with its neighbours peeking in on either side -->
+<!-- The list is a wheel centred below the visible area. Turning it brings the next logo up over the top, with its neighbours peeking in on either side. It starts on a blank, so the last logo doesn't peek in until the wheel gets round to it -->
 <div id="skillBanner" style={`--count: ${skills.length}`}>
 	<ul class="barrel">
 		{
 			skills.map(({ name, icon, color }, i) => (
 				<li
-					class:list={[
-						'chamber',
-						i === 0 && 'active',
-						(i === 1 || i === skills.length - 1) && 'near'
-					]}
+					class:list={['chamber', i === 0 && 'active', i === 1 && 'near']}
 					style={`--i: ${i}`}
 				>
 					<svg viewBox="0 0 24 24" fill={color ?? 'currentColor'} aria-hidden="true">
@@ -149,6 +145,39 @@ const skills = [
 	@media (width >= 64rem) {
 		.skillLabel {
 			font-size: 0.875rem;
+		}
+	}
+
+	/* First load: hold on the blank while the name and job title arrive, then roll the first logo in */
+	@media (prefers-reduced-motion: no-preference) {
+		.barrel {
+			animation: roll-in 1400ms cubic-bezier(0.5, 0, 0.2, 1.18) 1000ms backwards;
+		}
+
+		.chamber {
+			animation: chamber-in 1100ms ease-in-out 1000ms backwards;
+		}
+
+		.chamber svg {
+			animation: logo-in 1400ms ease-in-out 1000ms backwards;
+		}
+	}
+
+	@keyframes roll-in {
+		from {
+			transform: rotate(calc(360deg / var(--count)));
+		}
+	}
+
+	@keyframes chamber-in {
+		from {
+			opacity: 0;
+		}
+	}
+
+	@keyframes logo-in {
+		from {
+			transform: scale(0.65);
 		}
 	}
 

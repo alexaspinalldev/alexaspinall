@@ -20,5 +20,9 @@ function nextSkill() {
 }
 
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-	setInterval(nextSkill, 4000)
+	// Start counting once the first logo has rolled in
+	const intro = banner.querySelector('.barrel')!.getAnimations()
+	Promise.allSettled(intro.map((animation) => animation.finished)).then(() => {
+		setInterval(nextSkill, 4000)
+	})
 }

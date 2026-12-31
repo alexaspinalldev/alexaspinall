@@ -236,6 +236,32 @@ html {
 	}
 }
 
+/* Entrances. Anyone who prefers reduced motion gets everything in place from the start */
+@media (prefers-reduced-motion: no-preference) {
+	.enter-left {
+		animation: enter-left 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--enter-delay, 0ms) backwards;
+	}
+}
+
+@keyframes enter-left {
+	from {
+		opacity: 0;
+		transform: translateX(-3rem);
+	}
+}
+
+/* Added by the script in index.astro, so without JavaScript the sections simply show. Screen only, or unseen sections would print blank */
+@media screen and (prefers-reduced-motion: no-preference) {
+	.reveal {
+		opacity: 0;
+	}
+
+	.reveal.seen {
+		opacity: 1;
+		transition: opacity 900ms ease-out;
+	}
+}
+
 /* Social links: a round icon that opens out to show its label */
 .btnIconCont {
 	@apply grid size-11 shrink-0 place-items-center md:size-12;

@@ -170,6 +170,25 @@ const experience = [
 	<ContactModal />
 </Base>
 
+<script>
+	// Fades each section in the first time it's scrolled to
+	const observer = new IntersectionObserver(
+		(entries) => {
+			entries.forEach(({ isIntersecting, target }) => {
+				if (!isIntersecting) return
+				target.classList.add('seen')
+				observer.unobserve(target)
+			})
+		},
+		{ rootMargin: '0px 0px -20% 0px' } // Wait until it's a fifth of the way up the screen
+	)
+
+	document.querySelectorAll('main > section').forEach((section) => {
+		section.classList.add('reveal')
+		observer.observe(section)
+	})
+</script>
+
 <!-- <script>
 	const floatFactor = 4 // Adjust for stronger/slower drift
 	const damping = 0.3 // Adjust for smoothness (0.1 = smooth, 0.5 = snappier)
