@@ -16,7 +16,7 @@ Panels and cards floating over a fixed dotted background, in white or dark blue,
 ## Type
 
 - Eurostile Extended Bold for headings, through the `heading` utility. In capitals everywhere except project card titles, which are Eurostile in title case.
-- Montserrat for everything else, at 400 to 600. It runs wide, so body copy is 16px and card blurbs 14px.
+- Montserrat for everything else, at 400 to 600. It runs wide, so body copy is 16px, the About Me text 15px and card blurbs 14px.
 
 ## Signature
 
