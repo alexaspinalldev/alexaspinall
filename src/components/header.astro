@@ -38,3 +38,21 @@ import SkillBanner from '../components/skillBanner.astro'
 		</div>
 	</div>
 </header>
+
+<script>
+	const restingAngle = 115 // Matches --sheen-angle in global.css
+	const maxTilt = 8 // Degrees either way, at the edges of the header
+
+	const header = document.querySelector('header')!
+	const sheen = header.querySelector<HTMLElement>('.hero-sheen')!
+
+	if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		// The top of the light leans towards the mouse
+		header.addEventListener('pointermove', ({ pointerType, clientX }) => {
+			if (pointerType !== 'mouse') return
+			const fromCentre = (clientX / header.clientWidth) * 2 - 1
+			sheen.style.setProperty('--sheen-angle', `${restingAngle + fromCentre * maxTilt}deg`)
+		})
+		header.addEventListener('pointerleave', () => sheen.style.removeProperty('--sheen-angle'))
+	}
+</script>

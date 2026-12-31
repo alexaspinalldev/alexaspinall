@@ -199,20 +199,28 @@ html {
 		inset 0 0 26px rgb(4 10 20 / 0.25);
 }
 
+/* Registered so it can transition. The script in header.astro tilts it with the mouse */
+@property --sheen-angle {
+	syntax: '<angle>';
+	inherits: false;
+	initial-value: 115deg;
+}
+
 /* Light falling diagonally across the hero panel: a soft band, plus one crisp slanted edge.
    Film grain sits on top: navy specks in light mode, pale ones in dark, so the colours underneath stay clean */
 .hero-sheen {
+	transition: --sheen-angle 700ms ease-out;
 	background:
 		var(--grain-navy),
-		linear-gradient(115deg, transparent 58%, rgb(43 127 255 / 0.07) 58%, rgb(43 127 255 / 0) 84%),
-		linear-gradient(115deg, #ffffff 20%, #edf3fc 46%, #d9e6f8 64%, #f1f6fd 84%, #ffffff);
+		linear-gradient(var(--sheen-angle), transparent 58%, rgb(43 127 255 / 0.07) 58%, rgb(43 127 255 / 0) 84%),
+		linear-gradient(var(--sheen-angle), #ffffff 20%, #edf3fc 46%, #d9e6f8 64%, #f1f6fd 84%, #ffffff);
 }
 
 .dark .hero-sheen {
 	background:
 		var(--grain-pale),
-		linear-gradient(115deg, transparent 58%, rgb(125 175 255 / 0.09) 58%, rgb(125 175 255 / 0) 84%),
-		linear-gradient(115deg, #0e1a2f 10%, #152744 42%, #1f3b66 62%, #152643 84%, #0f1c33);
+		linear-gradient(var(--sheen-angle), transparent 58%, rgb(125 175 255 / 0.09) 58%, rgb(125 175 255 / 0) 84%),
+		linear-gradient(var(--sheen-angle), #0e1a2f 10%, #152744 42%, #1f3b66 62%, #152643 84%, #0f1c33);
 }
 
 /* Eurostile headings are set in capitals. Project card titles are the exception */

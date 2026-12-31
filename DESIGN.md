@@ -34,6 +34,7 @@ The two-tone underline: `.u-blue` on the first part of a heading, `.u-amber` on 
 ## Motion
 
 - On load the name fades in from the left, then the job title. The skill wheel starts blank and rolls its first logo in after them.
+- The hero sheen tilts up to 8° either way, following the mouse across the header, and eases back to 115° when it leaves. The grain stays still.
 - Each section below the header fades in once, the first time it's scrolled to. The footer doesn't.
 - Social links open out to show their label on hover or keyboard focus.
 - The theme switch is a vintage hi-fi knob: ridged black grip, spun aluminium cap, printed scale with the selected end in amber. The grip and pointer turn; the highlights and shadow stay still.
