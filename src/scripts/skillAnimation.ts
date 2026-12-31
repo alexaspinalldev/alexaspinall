@@ -1,6 +1,6 @@
 // Turns the skill wheel one chamber at a time. Hovering holds it still
 const banner = document.getElementById('skillBanner')!
-const chambers = banner.querySelectorAll('.chamber')
+const chambers = banner.querySelectorAll<HTMLElement>('.chamber')
 
 let turn = 0
 
@@ -10,6 +10,8 @@ function nextSkill() {
 	banner.style.setProperty('--turn', String(turn))
 	const count = chambers.length
 	const current = turn % count
+	// Still hidden, so it can move to the next free spot on the wheel unseen
+	chambers[(current + 1) % count].style.setProperty('--i', String(turn + 1))
 	chambers.forEach((chamber, i) => {
 		chamber.classList.toggle('active', i === current)
 		chamber.classList.toggle(

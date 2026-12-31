@@ -38,7 +38,7 @@ The two-tone underline: `.u-blue` on the first part of a heading, `.u-amber` on 
 - Each section below the header fades in once, the first time it's scrolled to. The footer doesn't.
 - Social links open out to show their label on hover or keyboard focus. The footer repeats them in the same order as plain white icons, after a contact button whose label always shows.
 - The theme switch is a vintage hi-fi knob: ridged black grip, spun aluminium cap, printed scale with the selected end in amber. The grip and pointer turn; the highlights and shadow stay still.
-- Skills sit under the end of the name, on a wheel that turns like a revolver's barrel. One is in focus, with the previous and next peeking in, dimmed. Hold the pointer on it for a second and the logo's name fades in underneath. The logos come from `simple-icons`; edit the list in `skillBanner.astro`.
+- Skills sit under the end of the name, on a wheel that turns like a revolver's barrel. One is in focus, with the previous and next peeking in, dimmed. Hold the pointer on it for a second and the logo's name fades in underneath. Logos sit 45° apart however many there are. They come from `simple-icons`, or `src/assets/images/skills` if it doesn't have one; edit the list in `skillBanner.astro`.
 - The photo carousel is sunk into its card with an even inset shadow. The photos themselves stay untouched: no grain, fading or film-strip props.
 - It changes every 5 seconds. It and the wheel hold still on hover.
 - Under reduced motion nothing plays by itself, and the skills show as a static set.

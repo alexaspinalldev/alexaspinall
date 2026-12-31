@@ -1,58 +1,75 @@
 ---
+import { Image } from 'astro:assets'
 import {
 	siClerk,
+	siCloudflare,
 	siConvex,
 	siExpo,
 	siHono,
+	siMeta,
 	siNextdotjs,
 	siPosthog,
-	siStripe,
-	siSupabase
+	siRailway,
+	siSolid,
+	siSupabase,
+	siTailwindcss,
+	siVercel
 } from 'simple-icons'
+import unistyles from '../assets/images/skills/unistyles.png'
 
-// Black logos leave color out so they follow the theme
+// Black logos leave color out so they follow the theme. Logos missing from simple-icons use image instead of icon.
+// Solid and Meta are a lighter brand blue than the simple-icons one, which gets lost on the navy
 const skills = [
-	{ name: 'Convex', icon: siConvex, color: '#EE342F' },
+	{ name: 'Convex', detail: 'Database & Auth', icon: siConvex, color: '#EE342F' },
 	{ name: 'Expo', icon: siExpo },
 	{ name: 'Next.js', icon: siNextdotjs },
 	{ name: 'Supabase', icon: siSupabase, color: '#3FCF8E' },
 	{ name: 'Hono', icon: siHono, color: '#E36002' },
-	{ name: 'Stripe', icon: siStripe, color: '#635BFF' },
 	{ name: 'Clerk', icon: siClerk, color: '#6C47FF' },
-	{ name: 'PostHog', icon: siPosthog }
+	{ name: 'PostHog', icon: siPosthog },
+	{ name: 'Tailwind CSS', icon: siTailwindcss, color: '#06B6D4' },
+	{ name: 'Railway', icon: siRailway },
+	{ name: 'Cloudflare', icon: siCloudflare, color: '#F38020' },
+	{ name: 'SolidJS', icon: siSolid, color: '#4F88C6' },
+	{ name: 'Vercel AI SDK', icon: siVercel },
+	{ name: 'Meta Ads', icon: siMeta, color: '#0081FB' },
+	{ name: 'Unistyles', image: unistyles }
 
 	// Not shown at the moment. Import the icon above to bring one back:
 	// { name: 'Claude API', icon: siClaude, color: '#D97757' },
-	// { name: 'Cloudflare', icon: siCloudflare, color: '#F38020' },
 	// { name: 'RevenueCat', icon: siRevenuecat, color: '#F2545B' },
 	// { name: 'React', icon: siReact, color: '#61DAFB' },
 	// { name: 'TypeScript', icon: siTypescript, color: '#3178C6' },
-	// { name: 'Tailwind CSS', icon: siTailwindcss, color: '#06B6D4' },
 	// { name: 'shadcn/ui', icon: siShadcnui },
 	// { name: 'Astro', icon: siAstro, color: '#BC52EE' },
 	// { name: 'JavaScript', icon: siJavascript, color: '#F7DF1E' },
-	// { name: 'Django', icon: siDjango, color: '#092E20' },
-	// { name: 'Bootstrap', icon: siBootstrap, color: '#7952B3' },
-	// { name: 'Python', icon: siPython, color: '#3776AB' },
 	// { name: 'CSS', icon: siCss, color: '#663399' },
 	// { name: 'PostgreSQL', icon: siPostgresql, color: '#4169E1' },
 	// PagesCMS isn't in simple-icons
 ]
 ---
 
-<!-- The list is a wheel centred below the visible area. Turning it brings the next logo up over the top, with its neighbours peeking in on either side. It starts on a blank, so the last logo doesn't peek in until the wheel gets round to it -->
-<div id="skillBanner" style={`--count: ${skills.length}`}>
+<!-- The list is a wheel centred below the visible area. Turning it brings the next logo up over the top, with its neighbours peeking in on either side. It starts on a blank, so the last logo doesn't peek in until the wheel gets round to it.
+     Logos sit 45 degrees apart however many there are. Past eight they'd overlap, but only three ever show, and the script moves each one into place just before it's due -->
+<div id="skillBanner">
 	<ul class="barrel">
 		{
-			skills.map(({ name, icon, color }, i) => (
+			skills.map(({ name, detail, icon, image, color }, i) => (
 				<li
 					class:list={['chamber', i === 0 && 'active', i === 1 && 'near']}
 					style={`--i: ${i}`}
 				>
-					<svg viewBox="0 0 24 24" fill={color ?? 'currentColor'} aria-hidden="true">
-						<path d={icon.path} />
-					</svg>
-					<span class="skillLabel">{name}</span>
+					{image ? (
+						<Image class="logo" src={image} alt="" width={192} height={192} loading="eager" />
+					) : (
+						<svg class="logo" viewBox="0 0 24 24" fill={color ?? 'currentColor'} aria-hidden="true">
+							<path d={icon.path} />
+						</svg>
+					)}
+					<span class="skillLabel">
+						{name}
+						{detail && <span class="skillDetail">{detail}</span>}
+					</span>
 				</li>
 			))
 		}
@@ -65,6 +82,7 @@ const skills = [
 	#skillBanner {
 		--size: 4.5rem;
 		--radius: 10rem;
+		--step: 45deg;
 		position: relative;
 		width: 15rem;
 		height: 6.75rem;
@@ -85,7 +103,7 @@ const skills = [
 		top: 0.5rem;
 		left: 50%;
 		height: calc(var(--radius) * 2);
-		transform: rotate(calc(var(--turn, 0) * -360deg / var(--count)));
+		transform: rotate(calc(var(--turn, 0) * -1 * var(--step)));
 		transform-origin: 0 var(--radius);
 		/* Overshoots slightly, then settles, like a chamber clicking into place */
 		transition: transform 1400ms cubic-bezier(0.5, 0, 0.2, 1.18);
@@ -100,12 +118,12 @@ const skills = [
 		justify-content: center;
 		opacity: 0;
 		pointer-events: none; /* The hidden ones hang well below the wheel */
-		transform: rotate(calc(var(--i) * 360deg / var(--count)));
+		transform: rotate(calc(var(--i) * var(--step)));
 		transform-origin: 50% var(--radius);
 		transition: opacity 1100ms ease-in-out;
 	}
 
-	.chamber svg {
+	.chamber .logo {
 		width: var(--size);
 		height: var(--size);
 		transform: scale(0.65);
@@ -120,7 +138,7 @@ const skills = [
 		opacity: 1;
 	}
 
-	.chamber.active svg {
+	.chamber.active .logo {
 		transform: none;
 	}
 
@@ -132,9 +150,16 @@ const skills = [
 		font-size: 0.75rem;
 		font-weight: 700;
 		line-height: 1;
+		text-align: center;
 		white-space: nowrap;
 		opacity: 0;
 		transition: opacity 200ms ease-in-out;
+	}
+
+	.skillDetail {
+		display: block;
+		margin-top: 0.375rem;
+		font-size: 0.625rem;
 	}
 
 	#skillBanner:hover .active .skillLabel {
@@ -145,6 +170,10 @@ const skills = [
 	@media (width >= 64rem) {
 		.skillLabel {
 			font-size: 0.875rem;
+		}
+
+		.skillDetail {
+			font-size: 0.75rem;
 		}
 	}
 
@@ -158,14 +187,14 @@ const skills = [
 			animation: chamber-in 1100ms ease-in-out 1000ms backwards;
 		}
 
-		.chamber svg {
+		.chamber .logo {
 			animation: logo-in 1400ms ease-in-out 1000ms backwards;
 		}
 	}
 
 	@keyframes roll-in {
 		from {
-			transform: rotate(calc(360deg / var(--count)));
+			transform: rotate(var(--step));
 		}
 	}
 
@@ -205,7 +234,7 @@ const skills = [
 			transform: none;
 		}
 
-		.chamber svg {
+		.chamber .logo {
 			width: 1.75rem;
 			height: 1.75rem;
 			transform: none;
