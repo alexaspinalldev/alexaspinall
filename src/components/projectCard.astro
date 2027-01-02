@@ -11,7 +11,14 @@ const linkStyles =
 ---
 
 <article class="stamped rounded-[2px]! flex flex-col overflow-hidden bg-surface shadow-card">
-	<a href={livehref} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+	<a
+		class="photoWell relative mx-3 mt-3 block rounded-[2px]!"
+		href={livehref}
+		target="_blank"
+		rel="noopener"
+		tabindex="-1"
+		aria-hidden="true"
+	>
 		{
 			thumb ? (
 				<Image
@@ -19,7 +26,7 @@ const linkStyles =
 					alt=""
 					widths={[480, 800, 1200]}
 					sizes="(min-width: 64rem) 25rem, (min-width: 48rem) 45vw, 92vw"
-					class="aspect-16/9 w-full border-b border-line object-cover transition-opacity duration-200 hover:opacity-90"
+					class="aspect-16/9 w-full object-cover transition-opacity duration-200 hover:opacity-90"
 				/>
 			) : (
 				<div class="aspect-16/9 bg-band" />

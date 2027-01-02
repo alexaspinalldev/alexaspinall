@@ -169,7 +169,7 @@ html {
 	box-shadow: 0 0 20px rgb(0 0 0 / 0.35);
 }
 
-/* Drawn on top, so images that run to the edge get the shadow too */
+/* Drawn on top, so anything that runs to the edge gets the shadow too */
 .stamped::after {
 	content: '';
 	position: absolute;
@@ -181,7 +181,7 @@ html {
 		inset 0 0 22px var(--inset-fade);
 }
 
-/* Photo carousel: sunk into the card, shaded evenly on all sides */
+/* Photo carousel and project images: sunk into the card, shaded evenly on all sides */
 .photoWell {
 	overflow: hidden;
 	border-radius: 4px;

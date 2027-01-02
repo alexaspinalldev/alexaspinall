@@ -28,6 +28,7 @@ The two-tone underline: `.u-blue` on the first part of a heading, `.u-amber` on 
 - `edge` is the one page gutter, so every section shares a left and right edge.
 - Content sits on cards with barely rounded corners, like pressed metal: 4px on the About card, photo window and contact dialog, 2px on the smaller pieces (project cards, form fields, Send button). The header panel and footer stay square. Only the social links, theme knob and timeline dots are round.
 - Cards use `stamped`: a soft inset shadow like pressed sheet metal, dark in light mode and pale in dark mode, identical on all four sides. Flat face, no border, no directional light.
+- Images sit inside their card with a margin around them, never edge to edge, sunk in with the `photoWell` inset shadow. Project card images get 12px.
 - Experience is the exception: a timeline of connected dots straight on the backdrop, newest first, with the current one in amber and its line carrying on upwards.
 - The name leads the header. No large photos of Alex: the carousel shows one at a time.
 
